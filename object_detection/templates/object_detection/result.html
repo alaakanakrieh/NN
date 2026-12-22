@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .label {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        {# Displays the uploaded image using its stored URL. #}
+        <img src="{{ prediction.image.url }}" alt="Uploaded image">
+
+        {# Displays the predicted class (Cat or Dog). #}
+        <div class="label">{{ prediction.label }}</div>
+
+        <p>Confidence: {{ prediction.confidence_percent }}%</p>
+
+        {# Creates a link back to the upload page using its URL name. #}
+        <a href="{% url 'upload' %}">Upload Another Image</a>
+
+        <h2>Recent Predictions</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Label</th>
+                    <th>Confidence</th>
+                    <th>When</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {# Loops through the 10 most recent predictions. #}
+                {% for item in recent_predictions %}
+                <tr>
+                    <td>{{ item.label }}</td>
+                    <td>{{ item.confidence_percent }}%</td>
+                    <td>{{ item.created_at }}</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
